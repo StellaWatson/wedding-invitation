@@ -2,6 +2,90 @@
   Responsive adjustments for Wedding Invitation
 */
 
+/*  */
+@media (min-width:1024px) and (max-width:1280px) {
+    .hero-section_container{
+        width: 60%;
+    }
+    .venue-btns {
+        gap: .7rem;
+    }
+    .hero-heading{
+        font-size: 4rem;
+    }
+    .venue-container {
+        width: 60%;
+    }
+    .venue-btns button {
+        padding: .8rem 6rem;
+        font-size: .9rem;
+
+    }
+    .rsvp-container_heading{
+        font-size: 3.5rem;
+    }
+    #receiver-name,
+    #receiver-card_num{
+    font-size: 2rem;
+    }
+    .button-suptitle{
+        font-size: 1rem;
+    }
+    .countdown-container{
+        width: 80%;
+    }
+
+}
+
+@media (min-width:768px) and (max-width:1024px) {
+    #hero, #couple, #venue, #rsvp, #countdown, #footer {
+        width: 100%;
+        height: min-content;
+        margin-bottom: 0;
+    }
+    .hero-section_container{
+        width: 70%;
+        
+    }
+    .hero-heading{
+        font-size: 3.5rem;
+    }
+    .hero-subtitle, .hero-sub{
+        font-size: 1.2rem;
+    }
+    .couple-section_container{
+        width: 80%;
+    }
+    .calendar-title {
+        font-size: 4rem;
+    }
+    .calendar-weekdays{
+        width: 100%;
+    }
+    .calendar-grid {
+        gap: 20px;
+    }
+    .venue-container{
+        width: 80%;
+    }
+
+    .rsvp-container{
+        width: 60%;
+    }
+    .rsvp-container_heading{
+        font-size: 4rem;
+    }
+    #receiver-name,
+    #receiver-card_num{
+    font-size: 2rem;
+    }   
+    .button-suptitle{
+        font-size: .9rem;
+    }
+    .countdown-container{
+        width: 80%;
+    }
+}
 /* Tablet and below */
 @media (max-width: 768px) {
     .opening-page_container p {
@@ -20,6 +104,80 @@
     
     .main-content_container {
         padding: 10vh 1rem 3vh;
+    }
+    .hero-section_container{
+        width: 80%;
+        gap: 3rem;
+    }
+    .hero-heading{
+        font-size: 3rem;
+    }
+    .hero-subtitle, .hero-sub{
+        font-size: 1rem;
+    }
+
+    .couple-section_container{
+        width: 90%;
+    }
+    .calendar-title {
+        font-size: 4rem;
+    }
+    .calendar-weekdays{
+        width: 100%;
+    }
+    .calendar-grid {
+        gap: 20px;
+    }
+    .day {
+        text-align: center;
+        font-size: 25px;
+    }
+    .heart i {
+        font-size: 3rem;
+    }
+    .wedding-day span {
+        position: absolute;
+        top: 30%;
+        left: 45%;
+        font-size: 20px;
+    }
+    .venue-container{
+        width: 80%;
+    }
+    #venue-heading {
+        font-size: 4.5rem;
+    }
+    .rsvp-container{
+        width: 80%;
+    }
+    .rsvp-container_heading{
+        font-size: 3rem;
+    }
+    #receiver-name,
+    #receiver-card_num{
+    font-size: 1.8rem;
+    }   
+    .button-suptitle{
+        font-size: .9rem;
+    }
+    .countdown-container{
+        width: 90%;
+    }
+    .countdown-heading{
+        font-size: 3rem;
+    }
+    .countdown-card {
+        width: 100%;
+    }
+    .time-box span {
+        font-size: 2.2rem;
+    }
+    .time-box p {
+        font-size: 1rem;
+    }
+    .separator {
+        font-size: 2rem;
+        margin-bottom: 20px;
     }
 }
 
@@ -54,12 +212,14 @@
         font-size: 1rem;
         width: 100%;
     }
-
-    .main-content_container h1 {
+    .main-titles{
+        margin-top: 3rem;
+    }
+    .main-content_container .main-titles h1 {
         font-size: 2.2rem;
     }
 
-    .main-content_container h1 span {
+    .main-content_container .main-titles span  {
         font-size: 1.5rem;
     }
 
@@ -70,6 +230,58 @@
 
     .bottom-container .line {
         width: 40px;
+    }
+    .couple-section_container{
+        width: 95%;
+    }
+    .calendar-title {
+        font-size: 4rem;
+    }
+    .calendar-weekdays{
+        width: 100%;
+    }
+    .calendar-grid {
+        gap: 20px;
+    }
+    
+    
+    #venue-heading {
+        font-size: 4rem;
+    }
+    .rsvp-container{
+        width: 100%;
+    }
+    .rsvp-container_heading{
+        font-size: 3rem;
+    }
+    #receiver-name,
+    #receiver-card_num{
+    font-size: 1.5rem;
+    }   
+    .button-suptitle{
+        font-size: .8rem;
+    }
+    #rsvp-btn{
+        font-size: .8rem;
+    }
+    .countdown-container{
+        width: 100%;
+    }
+    .countdown-heading{
+        font-size: 2.4rem;
+    }
+    .countdown-card {
+        width: 100%;
+    }
+    .time-box span {
+        font-size: 2rem;
+    }
+    .time-box p {
+        font-size: .9rem;
+    }
+    .separator {
+        font-size: 2rem;
+        margin-bottom: 20px;
     }
 }
 
@@ -104,7 +316,72 @@
     .bottom-container{
         transform: translateY(1rem);
     }
+    .main-content_container .main-titles h1{
+        font-size: 2rem;
+        transform:translateY(170px);
+        
+    }
+    .main-content_container .main-titles span {
+        font-size: 1rem;
+        transform: translateY(160px);
+    }
+    .bottom-container{
+        transform:translateY(2rem);
+        gap: 5px;
+    }
+    .bottom-container p{
 
+        margin-top:1.5rem;
+    
+        font-size:11px;
+    
+        font-weight:500;
+    
+        letter-spacing:2px;
+        margin-bottom:0 ;
+    }
+    .rsvp-container{
+        width: 100%;
+    }
+    .rsvp-container_heading{
+        font-size: 2.5rem;
+    }
+
+    #receiver-name,
+    #receiver-card_num{
+    font-size: 1.5rem;
+    } 
+    .rsvp-subtitle{
+        font-size: 1rem;
+
+    }  
+    .button-suptitle{
+        font-size: .7rem;
+    }
+    #rsvp-btn{
+        font-size: .8rem;
+    }
+    .countdown-container{
+        width: 100%;
+    }
+    .countdown-heading{
+        width: 100%;
+        font-size: 2rem;
+    }
+    .countdown-card {
+        width: 100%;
+        gap: .2rem;
+    }
+    .time-box span {
+        font-size: 1.5rem;
+    }
+    .time-box p {
+        font-size: .8rem;
+    }
+    .separator {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
 }
 
 @media (min-width: 469px) and (max-width:676px)  {
@@ -137,5 +414,239 @@
     .bottom-container{
         transform: translateY(1rem);
     }
+   
 
 }
+
+
+@media (min-width:420px) and (max-width:610px){
+    #hero, #couple, #venue, #rsvp, #countdown, #footer {
+        width: 100%;
+        height: min-content;
+        margin-bottom: 0;
+    }
+    #navbar{
+        width: 80%;
+    }
+    .hero-section_container{
+        width: 90%;
+        gap: 2rem;
+    }
+    .hero-heading{
+        font-size: 2.536258rem;
+    }
+    .hero-subtitle, .hero-sub{
+        font-size: .9rem;
+        width: 100%;
+    }
+    .hero-section_line{
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .calendar-title{
+        margin-top: 0;
+        font-size: 2.2rem;
+    }
+    .calendar-weekdays {
+        margin-bottom: 20px;
+        gap: 25px;
+    }
+    .calendar-grid {
+        gap: 25px;
+    }
+    .day {
+        font-size: 17px;   
+    }
+    .heart i {
+        font-size: 2.7rem;
+    }
+    .wedding-day span{
+        font-size: 17px;
+        top: 40%;
+        left: 38%;
+    }
+    .venue-container{
+        width: 100%;
+    }
+    #venue-heading{
+        font-size: 2rem;
+    }
+    .venue-subtitle{
+        width: 60%;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+    .venue-location_subtitle{
+        width: 60%;
+    }
+    .venue-btns{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+       
+    }
+    .venue-btns a{
+        padding: .8rem 5rem;
+        font-size: .8rem;
+        width: 100%;
+    }
+    .venue-container .hero-section_line{
+        width: 100%; 
+    }
+}
+
+@media (min-width:320px) and (max-width:420px){
+    #navbar{
+        width: 80%;
+    }
+    .hero-section_container,
+    .couple-section_container{
+        width: 100%;
+        gap: 1rem;
+        margin: 0 auto;
+    }
+    .hero-heading{
+        font-size: 2.01rem;
+    }
+    .hero-subtitle, .hero-sub{
+        width: 100%;
+        font-size: .9rem;
+    }
+    .hero-section_line{
+        width: 100%;
+    }
+
+    .calendar-title{
+        font-size: 2.9rem;
+        margin-bottom: 0;
+    }
+    .calendar-weekdays {
+        gap: 15px;
+        margin-bottom:0 ;
+    }
+    .calendar-weekdays  div{
+        font-size: 14px;
+    }
+    .calendar-grid {
+        width: 100%;
+        gap: 15px;
+    }
+    .day {
+        font-size: 16px;   
+    }
+    .heart i {
+        font-size: 2.3rem;
+    }
+    .wedding-day span{
+        font-size: 14px;
+        top: 30%;
+        left: 40%;
+    }
+    .venue-container{
+        width: 100%;
+    }
+    #venue-heading{
+        font-size: 1.5rem;
+    }
+    .venue-subtitle{
+        width: 60%;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+    .venue-location_subtitle{
+        width: 60%;
+    }
+    .venue-btns{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+       
+    }
+    .venue-btns a{
+        padding: .8rem 5rem;
+        width: 100%;
+        font-size: .7rem;
+    }
+    /* #venue-heading {
+        font-size: 4rem;
+    } */
+    .rsvp-container{
+        width: 100%;
+    }
+    .rsvp-container_heading{
+        font-size: 2.5rem;
+    }
+
+    #receiver-name,
+    #receiver-card_num{
+    font-size: 1.5rem;
+    } 
+    .rsvp-subtitle{
+        font-size: 1rem;
+
+    }  
+    .button-suptitle{
+        font-size: .7rem;
+    }
+    #rsvp-btn{
+        font-size: .8rem;
+    }
+    .countdown-container{
+        width: 100%;
+    }
+    .countdown-heading{
+        width: 100%;
+        font-size: 1.9rem;
+    }
+    .countdown-card {
+        width: 100%;
+        gap: .1rem;
+    }
+    .time-box span {
+        font-size: 1.5rem;
+    }
+    .time-box p {
+        font-size: .8rem;
+    }
+    .separator {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+}
+
+@media (min-width:576px) and (max-width:767px) {
+    .venue-container{
+        width: 90%;
+    }
+    #venue-heading{
+        font-size: 2rem;
+    }
+    .venue-subtitle{
+        width: 60%;
+        font-size: 1.5rem;
+        font-weight: 500;
+    }
+    .venue-btns a{
+        padding: .8rem 5rem;
+        font-size: .8rem;
+
+    }
+    .venue-btns{
+        display: block;
+       
+    }
+    .venue-btns a{
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+    .venue-container .hero-section_line{
+        width: 100%;
+        
+    }
+
+}
+
+

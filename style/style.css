@@ -1,11 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* ======================================================
+   GOOGLE FONTS
+====================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
 
+
+/* ======================================================
+   ROOT VARIABLES
+====================================================== */
+
 :root {
-    --h1-main-size: clamp(2.5rem, 12vw, 5.5rem);
-    --h1-opening-size: clamp(2rem, 8vw, 3.5rem);
+
     --primary-white: #ffffff;
+
+    --h1-main-size: clamp(2.5rem, 12vw, 5.5rem);
+
+    --h1-opening-size: clamp(2rem, 8vw, 3.5rem);
+
 }
+
+
+/* ======================================================
+   RESET
+====================================================== */
 
 * {
     margin: 0;
@@ -13,175 +32,356 @@
     box-sizing: border-box;
 }
 
-body {
-    font-family: "Poppins", sans-serif;
-}
+
+/* ======================================================
+   GLOBAL STYLES
+====================================================== */
 
 html {
     scroll-behavior: smooth;
 }
 
-/* header */
+body {
+    font-family: "Poppins", sans-serif;
+}
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ======================================================
+   HEADER
+====================================================== */
 
 #header {
     width: 100%;
     height: 50px;
+
     position: fixed;
     top: 30px;
+
     z-index: 1000;
 }
 
+
+/* ======================================================
+   NAVBAR
+====================================================== */
+
 #navbar {
     width: 90%;
+
     margin: 0 auto;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-
 }
+
+
+/* ======================================================
+   MUSIC CONTROLLER
+====================================================== */
 
 .music-controller {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+
     width: 40px;
     height: 35px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     border: 1px solid white;
-    padding: 10px;
     border-radius: 5px;
-    background-color: transparent;
-    /* transform: translateX(60px); */
+
+    background: transparent;
+
+    position: relative;
+
+    cursor: pointer;
 }
 
-.music-controller i {
-    font-size: .9rem;
+
+/* ======================================================
+   MUSIC ICONS
+====================================================== */
+
+#musicOnIcon,
+#musicOffIcon {
+
+    position: absolute;
+
     color: white;
+
+    font-size: 1rem;
 }
+
+#musicOnIcon {
+    display: none;
+}
+
+
+/* ======================================================
+   LANGUAGE SWITCHER
+====================================================== */
 
 .language-switcher {
+
+    width: 72px;
+    height: 35px;
+
     display: flex;
     align-items: center;
     gap: 5px;
-    width: 72px;
-    height: 35px;
-    border: 1px solid white;
-    /* gap: 10px; */
-    font-size: .75rem;
+
     padding: 5px;
+
+    border: 1px solid white;
     border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.4);
 }
 
 .language-switcher button {
+
     width: 50%;
-    background-color: transparent;
-    padding: 5px;
-    color: white;
+
     border: none;
     outline: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 
+    background: transparent;
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: .7rem;
+    font-weight: 400;
+    cursor: pointer;
+    letter-spacing: 1px;
 }
+
+
+/* ======================================================
+   ACTIVE LANGUAGE BUTTON
+====================================================== */
 
 .language-switcher button.is-active {
-    background-color: rgba(128, 128, 128, 0.645);
+
     height: 25px;
+
+    background: white;
+
     border-radius: 5px;
 
-}
-
-#navbar .activeHeader {
-    background-color: whitesmoke;
-}
-
-.activeHeader i {
-    color: red;
+    color: gray;
 
 }
 
 .language-switcher button.active {
-    background-color: red;
+
+    background-color: rgba(255, 255, 255, 0.424);
+
+    color: white;
+
     border-radius: 5px;
+    font-size: .7rem;
+    font-weight: 400;
 }
 
-/* header */
-/* opening page  */
+
+/* ======================================================
+   INVITATION OPENED STATE
+====================================================== */
+
+.invitation-opened .language-switcher {
+
+    border-color: red;
+
+    background: red;
+
+    backdrop-filter: blur(10px);
+}
+
+.invitation-opened .music-controller {
+    border-color: red;
+    backdrop-filter: blur(10px);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.invitation-opened .music-controller.playing {
+    background: red;
+}
+
+.invitation-opened .music-controller:not(.playing) {
+    background: #ffe5ec; /* a little bit pink */
+}
+
+.invitation-opened .music-controller:not(.playing) #musicOffIcon {
+    color: red; /* icon matches the red border */
+}
+
+.invitation-opened .music-controller #musicOnIcon {
+    color: white;
+    font-weight: bold;
+}
+
+.invitation-opened .language-option {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: bold;
+}
+
+.invitation-opened .language-switcher button.active,
+.invitation-opened .language-switcher button.is-active {
+    background-color: white;
+    color: red;
+}
+
+/* ======================================================
+   OPENING PAGE
+====================================================== */
+
 #opening-page {
+
     width: 100%;
-    /* height: 100vh; */
+
     background: url(../assets/imgs/image.png) no-repeat center;
+
     background-size: cover;
+
     position: fixed;
     top: 0;
     left: 0;
+
     z-index: 999;
 }
 
+
+/* ======================================================
+   OPENING PAGE CONTAINER
+====================================================== */
+
 .opening-page_container {
+
     width: 100%;
     height: 100vh;
-    background-color: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(5px);
+
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    text-align: center;
+    align-items: center;
+
     gap: 2rem;
+
+    text-align: center;
+
     position: fixed;
     top: 0;
     left: 0;
-    /* padding: 1rem; */
+
+    background: rgba(0, 0, 0, 0.5);
+
+    backdrop-filter: blur(5px);
 }
 
+
+/* ======================================================
+   HEART SHAPE
+====================================================== */
+
 .heart-shape {
+
     position: relative;
+
     height: 120px;
+
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.opening-page_container .heart-shape i {
-    font-size: 2rem;
-    color: white;
+.heart-shape i {
+
     position: absolute;
     top: 80%;
-    animation: up infinite 5s ease-in-out;
-    text-shadow: 0px 0px 10px whitesmoke;
+
+    font-size: 2rem;
+
+    color: white;
+
+    animation: up 5s infinite ease-in-out;
+
+    text-shadow: 0 0 10px whitesmoke;
+
     z-index: 2;
 }
 
-.opening-page_container .heart-shape .line {
+.heart-shape .line {
+
     width: 100px;
     height: 1px;
-    background-color: #fff;
+
+    background: white;
+
     transform: rotate(90deg);
-    box-shadow: 0px 0px 4px 1px hsla(0, 0%, 100%, 0.831);
+
+    box-shadow: 0 0 4px 1px hsla(0, 0%, 100%, 0.831);
+
     position: relative;
     top: -40px;
 }
 
+
+/* ======================================================
+   OPENING PAGE TEXT
+====================================================== */
+
 .opening-page_container h1 {
-    color: var(--primary-white);
+
+    color: white;
+
     font-size: var(--h1-opening-size);
 }
 
-.opening-page_container .lock-container {
+.opening-page_container p {
+
+    width: 50%;
+
+    color: white;
+
+    font-size: 1.5rem;
+}
+
+
+/* ======================================================
+   LOCK BUTTON
+====================================================== */
+
+.lock-container {
+
     width: 6rem;
     height: 6rem;
-    border-radius: 50%;
-    background-color: hsla(0, 0%, 0%, 0.421);
-    box-shadow: 0px 0px 10px hsla(0, 0%, 96%, 0.548);
+
     display: flex;
-    align-items: center;
     justify-content: center;
-    color: white;
+    align-items: center;
+
     border: .5px solid whitesmoke;
-    outline: none;
+    border-radius: 50%;
+
+    background: hsla(0, 0%, 0%, 0.421);
+
+    box-shadow: 0 0 10px hsla(0, 0%, 96%, 0.548);
+
+    color: white;
+
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .lock-container:active {
@@ -193,19 +393,162 @@ html {
 }
 
 
-.opening-page_container p {
-    color: #fff;
-    font-size: 1.5rem;
-    width: 50%;
+/* ======================================================
+   MAIN SECTIONS
+====================================================== */
+
+section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 4rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #FFFDF6;
+    gap: 0;
+}
+#hero, #couple, #venue, #rsvp, #countdown, #footer {
+    width: 100%;
+    height: min-content;
+    margin-bottom: 0;
 }
 
-.hide-opening {
+/* ======================================================
+   MAIN CONTENT
+====================================================== */
+
+#main-content {
+    width: 100%;
+    height:100vh;
+    background: url(../assets/imgs/main3.png) no-repeat center;
+    background-size: cover;
+    background-attachment: fixed;
     opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+#main-content.show {
+    opacity: 1;
+}
+/* ======================================================
+   MAIN CONTENT CONTAINER
+====================================================== */
+
+.main-content_container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15vh 1rem 5vh;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.47);
+    backdrop-filter: blur(5px);
+}
+/* ======================================================
+   MAIN CONTENT TITLE
+====================================================== */
+.main-content_container .main-titles{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+.main-content_container .main-titles h1 {
+    color: white;
+    font-size: var(--h1-main-size);
+    line-height: 1.1;
+    letter-spacing: 3px;
+    font-family: "Cinzel", serif;
+    transform: translateY(130px);
+}
+
+.main-content_container .main-titles span {
+    font-size: 2rem;
+    font-weight: 300;
+    font-family: "Poppins", serif;
+        color: white;
+        letter-spacing: 1px;
+        transform: translateY(130px);
+}
+/* ======================================================
+   BOTTOM CONTAINER
+====================================================== */
+
+.bottom-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: white;
+    transform: translateY(2.5rem);
+}
+
+.bottom-container .line {
+
+    width: 60px;
+    height: 1.5px;
+
+    background: white;
+
+    transform: rotate(90deg);
+}
+
+.bottom-container p {
+
+    margin-top: 2rem;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    font-family: "Cinzel", serif;
+
+    text-shadow: 0 0 1px white;
+}
+
+
+/* ======================================================
+   BOTTOM ICON
+====================================================== */
+
+.bottom-icon i {
+
+    display: inline-block;
+
+    font-size: 1.3rem;
+
+    animation: arrowUp 1s infinite ease-in-out;
+}
+
+
+/* ======================================================
+   STATES
+====================================================== */
+
+.hide-opening {
+
+    opacity: 0;
+
     visibility: hidden;
+
+    pointer-events: none;
+
     transition: 1s;
 }
 
+
+/* ======================================================
+   ANIMATIONS
+====================================================== */
+
 @keyframes up {
+
     0% {
         transform: translateY(0);
     }
@@ -219,93 +562,8 @@ html {
     }
 }
 
-/* opening page  */
-
-section {
-    width: 100%;
-    min-height: 100vh;
-    padding: 4rem 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: var(--primary-white);
-}
-
-#main-content {
-    width: 100%;
-    background: url(../assets/imgs/main3.png) no-repeat center;
-    background-size: cover;
-    background-attachment: fixed;
-    opacity: 0;
-    transition: opacity 1.5s ease;
-}
-
-#main-content.show {
-    opacity: 1;
-}
-
-.main-content_container {
-    width: 100%;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.47);
-    backdrop-filter: blur(5px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    text-align: center;
-    padding: 15vh 1rem 5vh;
-}
-
-.main-content_container h1 {
-    color: var(--primary-white);
-    font-size: var(--h1-main-size);
-    line-height: 1.1;
-    font-family: "Cinzel", serif;
-    letter-spacing: 3px;
-    transform: translateY(130px);
-}
-
-.main-content_container h1 span {
-    font-size: 2rem;
-    font-weight: 300;
-    font-family: "Poppins", serif;
-
-}
-
-.bottom-container {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 5px;
-    color: white;
-    transform: translateY(2.5rem);
-}
-
-.bottom-container .line {
-    width: 60px;
-    height: 1.5px;
-    transform: rotate(90deg);
-    background-color: white;
-}
-
-.bottom-container p {
-    text-shadow: 0px 0px 1px white;
-    font-family: "Cinzel", serif;
-    letter-spacing: 2px;
-    font-weight: 500;
-    text-transform: uppercase;
-    font-size: 12px;
-    margin-top: 2rem;
-}
-
-.bottom-icon i {
-    display: inline-block;
-    font-size: 1.3rem;
-    animation: arrowUp infinite 1s ease-in-out;
-}
-
 @keyframes arrowUp {
+
     0% {
         transform: translateY(-5px);
     }
@@ -319,4 +577,387 @@ section {
     }
 }
 
-/* main content */
+
+/* ======================================================
+   HERO SECTION
+====================================================== */
+.hero-section_container {
+    width: 50%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.9rem;
+    margin-top: 1rem;
+}
+
+.hero-section_line {
+    width: 130%;
+    height: .6px;
+    background-color: lightgray;
+
+}
+
+.hero-heading {
+    font-size: 4rem;
+    font-weight: 500;
+    font-family: "Cinzel", "serif";
+}
+
+.hero-subtitle {
+    width: 80%;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+}
+
+.hero-sub {
+    width: 80%;
+    letter-spacing: 1px;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+
+
+/* ======================================================
+  COUPLE  SECTION
+====================================================== */
+
+.couple-section_container {
+    width: 50%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.calendar-title {
+    color: #4F4F4F;
+    font-family: "Cinzel", "serif";
+    font-size: 4.5rem;
+    font-weight: 500;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 30px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 40px;
+    gap: 30px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.calendar-weekdays div {
+    font-family: "Cinzel", "serif";
+    font-weight: 400;
+}
+
+.day {
+    text-align: center;
+    font-size: 30px;
+}
+
+.wedding-day span {
+    position: absolute;
+    top: 30%;
+    left: 70%;
+    font-size: 22px;
+    color: white;
+    font-family: "Cinzel", "serif";
+}
+
+.wedding-day {
+    position: relative;
+
+}
+
+.heart i {
+    position: absolute;
+    font-size: 4rem;
+    color: crimson;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: heartbeat 1s infinite ease-in-out;
+    text-shadow: 0 0 4px crimson;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.2);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ======================================================
+  VENUE  SECTION
+====================================================== */
+
+.venue-container {
+    width: 50%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.venue-img {
+    width: 100%;
+
+}
+
+.venue-img img {
+    width: 100%;
+    height: auto;
+}
+
+#venue-heading {
+    font-size: 4.5rem;
+    font-weight: 500;
+    font-family: "Cinzel", "serif";
+}
+
+.venue-subtitle {
+    width: 60%;
+    letter-spacing: 1px;
+    font-size: 2.2rem;
+    font-weight: 500;
+}
+
+.time-subtitle,
+.venue-location_subtitle {
+    letter-spacing: 1px;
+    font-size: 1rem;
+    color: #4F4F4F;
+}
+
+.venue-location_subtitle {
+    width: 50%;
+}
+
+.venue-btns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.venue-btns a {
+    padding: .8rem 5rem;
+    border: 0.5px solid #4F4F4F;
+    outline: none;
+    background-color: transparent;
+    color: #4F4F4F;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: .3s ease;
+}
+
+.venue-btns a:hover {
+    background-color: black;
+    color: white;
+
+}
+
+.venue-container .hero-section_line {
+    margin-top: 5rem;
+}
+
+/* ======================================================
+  RSVP  SECTION
+====================================================== */
+
+.rsvp-container{
+    width: 50%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+.rsvp-container_heading{
+    letter-spacing: 1px;
+    font-size: 4.5rem;
+    font-family: "Cinzel", "serif";
+    
+}
+.rsvp-subtitle{
+    width: 80%;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+    color: #4F4F4F;
+}
+.rsvp-inside-container{
+    width: 100%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    border: 1px solid #b76e79;
+    border-radius: 30px;
+    background:
+        radial-gradient(
+            circle at 90% 25%,
+            rgba(255, 220, 220, 0.495) 0%,
+            rgba(255, 220, 220, 0.25) 25%,
+            transparent 60%
+        ),
+        linear-gradient(
+            90deg,
+            #fffbf8 0%,
+            #ffffff 50%,
+            #fff8f6 100%
+        );
+    box-shadow: 0 0 10px #fffbf8;
+}
+.inside-subtitle{
+    letter-spacing: 1px;
+    font-size: 1rem;
+    color: #4F4F4F;
+    margin-bottom: 0;
+
+}
+.inside-line{
+    width: 100%;
+    height: .6px;
+    background-color: lightgray;
+    margin: 1rem 0;
+}
+#receiver-name,
+#receiver-card_num{
+    font-size: 2.5rem;
+    font-weight: 400;
+    font-family: "Cinzel", "serif";
+    color: #4F4F4F;
+}
+.button-suptitle{
+    width:60%;
+    letter-spacing: 1px;
+    font-size: 1.3rem;
+    color: #4F4F4F;
+    margin-top: 0;
+}
+
+#rsvp-btn{
+    width: 100%;
+    padding: .8rem 0;
+    border: 0.5px solid #4F4F4F;
+    outline: none;
+    background-color: transparent;
+    color: #4F4F4F;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: .3s ease;
+    margin-top: 1rem;
+}
+
+#rsvp-btn:hover{
+    background-color: black;
+    color: white;
+}
+
+.rsvp-container .hero-section_line{
+    margin-top: 5rem;
+}
+
+
+
+/* ======================================================
+  COUNTDOWN  SECTION
+====================================================== */
+.countdown-container{
+    width: 50%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.countdown-heading{
+    text-align: center;
+    width: 70%;
+    letter-spacing: 1px;
+    font-size: 4rem;
+    font-family: "Cinzel", "serif";
+}
+
+.countdown-card {
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    text-align: center;
+    /* padding: 2rem; */
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.time-box span {
+    font-size: 3rem;
+    font-weight: 500;
+    color: #d92332;
+    line-height: 1;
+    font-family: sans-serif;
+    letter-spacing: 5px;
+}
+
+.time-box p {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    color: #d92332;
+    font-weight: 500;
+}
+
+.separator {
+    font-size: 3rem;
+    color: #d92332;
+    margin-bottom: 60px;
+}
+
+.ring-container{
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.ring-container img{
+    width: 100%;
+}

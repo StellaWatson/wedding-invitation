@@ -1,67 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Bootstrap -->
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
     <!-- CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
     <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/responsive.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <title>Wedding Invitation</title>
 </head>
+
 <body>
 
-    
-     <header id="header">
-          <!-- NAVBAR -->
+
+    <header id="header">
+        <!-- NAVBAR -->
         <nav id="navbar">
             <button class="music-controller" id="musicController" onclick="toggleMusic()">
-                <i class="bi bi-music-note-beamed"></i>
+                <span class="material-symbols-outlined intro-icon" id="musicOffIcon">
+                    music_off
+                </span>
+                <i class="bi bi-music-note-beamed main-icon" id="musicOnIcon"></i>
+
             </button>
             <audio id="audio" src="./assets/music/backgroudmusic.mp3" loop></audio>
             <div class="language-switcher" aria-label="Language switcher" id="languageSwitcher">
 
-                <button
-                  class="language-option language"
-                  type="button"
-                  data-language="ru"
-                  data-i18n="languageRu"
-                  aria-pressed="false"
-                  onclick="select(this,'ru')"
-                >
-                  RU
+                <button class="language-option language" type="button" data-language="ru"
+                    aria-pressed="false" onclick="select(this,'ru')">
+                    RU
                 </button>
-              
-                <button
-                  class="language-option language" 
-                  type="button"
-                  data-language="uz"
-                  data-i18n="languageUz"
-                  aria-pressed="true"
-                  onclick="select(this,'uz')"
-                >
-                  UZ
+
+                <button class="language-option language active is-active" type="button" data-language="uz"
+                    aria-pressed="true" onclick="select(this,'uz')">
+                    UZ
                 </button>
-              
+
             </div>
         </nav>
-     </header>
-     <!-- OPENING INVITATION -->
+    </header>
+    <!-- OPENING INVITATION -->
     <section id="opening-page">
         <div class="opening-page_container">
             <div class="heart-shape">
                 <div class="line"></div>
                 <i class="bi bi-heart-fill"></i>
             </div>
-            <h1 id="main-title"> SIZGA TAKLIFNOMA <br> KELDI</h1>
+            <h1 id="main-title" data-i18n="openingTitle"> SIZGA TAKLIFNOMA <br> KELDI</h1>
             <button class="lock-container" id="lockBtn">
                 <i class="bi bi-lock"></i>
             </button>
-            <p id="subtitle">Qulfchani bosib, taklifnomani oching</p>
+            <p id="opening-subtitle" data-i18n="openingSubtitle">Qulfchani bosib, taklifnomani oching</p>
         </div>
     </section>
 
@@ -69,61 +67,150 @@
     <main id="main-content">
 
         <div class="main-content_container">
-            <h1 id="main-title">SARDORBEK  <br> <span>va</span>  <br> IMONAXON</h1>
+            <div class="main-titles">
+                <h1 id="groomName"> SARDORBEK </h1>
+                <span data-i18n="groomBrideAnd">va</span>
+                <h1 id="brideName"> Imonaxon</h1>
+            </div>
+
 
             <div class="bottom-container">
                 <div class="line"></div>
-                <p id="subtitle">Pastga suring </p>
+                <p id="scroll-subtitle" data-i18n="scrollDown">Pastga suring </p>
                 <div class="bottom-icon">
                     <i class="bi bi-arrow-down-short"></i>
                 </div>
             </div>
 
         </div>
-        
+
 
         <!-- HERO -->
         <section id="hero">
+            <div class="hero-section_container">
+                <div class="hero-section_line"></div>
+                <p class="hero-heading" data-i18n="heroHeading">Aziz va qadrdon insonimiz!</p>
+                <p class="hero-subtitle" data-i18n="heroSubtitle1"> Hayotimizdagi eng baxtli kunlardan biri - nikoh to'yimizni siz bilan birga
+                    nishonlashni niyat qildik. </p>
+                <p class="hero-subtitle" data-i18n="heroSubtitle2">Sizni ushbu kechamizga samimiy taklif etamiz.</p>
+                <p class="hero-sub" data-i18n="heroSub">Quvonchli kunimizda aziz mehmonimiz bo'lishingizni intizorlik bilan kutamiz.</p>
+
+
+                <div class="hero-section_line"></div>
+            </div>
 
         </section>
 
         <!-- COUPLE -->
         <section id="couple">
+            <div class="couple-section_container">
+                <p id="calendar-month" class="calendar-title">
+                    <!-- APREL 2026 -->
+                </p>
 
+                <div class="calendar-weekdays">
+                    <div data-i18n="wdDu">DU</div>
+                    <div data-i18n="wdSe">SE</div>
+                    <div data-i18n="wdChor">CHOR</div>
+                    <div data-i18n="wdPay">PAY</div>
+                    <div data-i18n="wdJu">JU</div>
+                    <div data-i18n="wdSha">SHA</div>
+                    <div data-i18n="wdYa">YA</div>
+                </div>
+
+                <div id="calendar-grid" class="calendar-grid">
+                    <!-- Generated by JavaScript -->
+                </div>
+            </div>
         </section>
 
-        <!-- COUNTDOWN -->
-        <section id="countdown">
-
-        </section>
-
-        <!-- STORY -->
-        <section id="story">
-
-        </section>
-
-        <!-- GALLERY -->
-        <section id="gallery">
-
-        </section>
-
-        <!-- EVENT -->
-        <section id="event">
-
+        <!-- VENUE -->
+        <section id="venue">
+            <div class="venue-container">
+                <div class="venue-img">
+                    <img src="./assets/imgs/venue.png" alt="venue">
+                </div>
+                <h1 id="venue-heading" data-i18n="venueHeading">To'y manzili</h1>
+                <p class="venue-subtitle" id="venueLocation">
+                    "Zaamin" tantanalar saroyi
+                </p>
+                <p class="time-subtitle" id="wedding-time"> </p>
+                <p class="venue-location_subtitle" data-i18n="venueAddress">Manzil: Zomin tumani, Zaamin ko'chasi 7/2.</p>
+                <div class="venue-btns">
+                    <a id="yandex_btn" target="_blank">YANDEX MAPS</a>
+                    <a id="google_btn" target="_blank">GOOGLE MAPS</a>
+                </div>
+                <div class="hero-section_line"></div>
+            </div>
         </section>
 
         <!-- RSVP -->
         <section id="rsvp">
+            <div class="rsvp-container">
+                <h1 class="rsvp-container_heading" data-i18n="rsvpHeading">To'yona</h1>
+                <p class="rsvp-subtitle" data-i18n="rsvpSubtitle">Agar istasangiz, to'yonani kuyov kartasiga yuborishingiz mumkin.</p>
+                <div class="rsvp-inside-container">
+                    <p class="inside-subtitle" data-i18n="receiverNameLabel">Qabul qiluvchi</p>
+                    <p id="receiver-name"></p>
+                    <div class="inside-line"></div>
+                    <p class="inside-subtitle" data-i18n="receiverCardLabel">Karta raqami</p>
+                    <p id="receiver-card_num"></p>
 
+                    <p class="button-suptitle" data-i18n="rsvpBtnSuptitle">Quyidagi tugma orqali karta raqamini tezda nusxalashingiz mumkin.</p>
+                    <button id="rsvp-btn" data-card="8600000000000000" data-i18n="rsvpBtn">Raqamni Nusxalash</button>
+                </div>
+                <div class="hero-section_line"></div>
+            </div>
+        </section>
+        <!-- COUNTDOWN -->
+        <section id="countdown">
+            <div class="countdown-container">
+                <h1 class="countdown-heading" data-i18n="countdownHeading">Har lahzani sanayapmiz</h1>
+                <div class="countdown-card">
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <p data-i18n="countdownDays">KUN</p>
+                    </div>
+
+                    <div class="separator">:</div>
+
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <p data-i18n="countdownHours">SOAT</p>
+                    </div>
+
+                    <div class="separator">:</div>
+
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <p data-i18n="countdownMinutes">DAQIQA</p>
+                    </div>
+
+                    <div class="separator">:</div>
+
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <p data-i18n="countdownSeconds">SONIYA</p>
+                    </div>
+                </div>
+                <div class="ring-container">
+                    <img src="./assets/imgs/ring.png" alt="">
+                </div>
+            </div>
         </section>
 
         <!-- FOOTER -->
-        <footer id="footer">
-
-        </footer>
+        <!-- <footer id="footer">
+            
+        </footer> -->
 
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/invitation.js"></script>
 </body>
+
 </html>
