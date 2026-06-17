@@ -3,14 +3,14 @@
 // ======================
 
 const weddingData = {
-  brideName: "Imonaxon",
+  brideName: "Ismigul",
   groomName: "Sardorbek",
-  weddingDate: "2026-06-07T18:00:00",
+  weddingDate: "2026-12-10T18:00:00",
   venue: "Nayman Plaza",
 
   receiver: {
     name: "Sardorbek",
-    cardNumber: "8600 0000 0000 0000"
+    cardNumber: "9860350106946105"
   },
 
   maps: {
